@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm Asset Management Theme */
+    /* Warm Off-White Background for main area */
+    --background: 40 20% 98%;
+    /* #FDFCF8 */
+    --foreground: 20 10% 20%;
+    /* #38332E - Warm Dark Grey */
+
+    /* White Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 20 10% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 10% 20%;
+
+    /* Vibrant Golden Yellow Primary (Matches "Add Component" button) */
+    --primary: 45 100% 51%;
+    /* #FFC107 */
+    --primary-foreground: 20 10% 10%;
+    /* Dark text on Yellow */
+
+    /* Soft Warm Secondary */
+    --secondary: 40 20% 94%;
+    --secondary-foreground: 20 10% 20%;
+
+    /* Muted tones */
+    --muted: 40 10% 90%;
+    --muted-foreground: 25 5% 45%;
+
+    /* Golden Accent */
+    --accent: 45 100% 51%;
+    --accent-foreground: 20 10% 10%;
+
+    /* Status Colors */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 35 90% 45%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 210 90% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Generic status mappings */
+    --pending: 35 90% 45%;
+    --pending-foreground: 0 0% 100%;
+
+    --done: 142 70% 45%;
+    --done-foreground: 0 0% 100%;
+
+    --border: 40 10% 88%;
+    --input: 40 10% 88%;
+    --ring: 45 100% 51%;
+
+    --radius: 0.5rem;
+
+    /* Cream/Beige Sidebar */
+    --sidebar-background: 40 30% 97%;
+    /* Creamy off-white */
+    --sidebar-foreground: 25 10% 40%;
+
+    /* Active Sidebar Item - Yellow with Dark Text */
+    --sidebar-primary: 45 100% 51%;
+    --sidebar-primary-foreground: 20 10% 15%;
+
+    --sidebar-accent: 45 100% 51%;
+    --sidebar-accent-foreground: 20 10% 15%;
+
+    --sidebar-border: 40 10% 90%;
+    --sidebar-ring: 45 100% 51%;
+    --sidebar-muted: 25 5% 60%;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(45 100% 51%), hsl(40 100% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(45 100% 51%), hsl(40 100% 60%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(40 20% 99%));
+  }
+
+  .dark {
+    /* Dark mode adjustments (Warm Dark) */
+    --background: 20 10% 10%;
+    --foreground: 40 20% 90%;
+
+    --card: 20 10% 13%;
+    --card-foreground: 40 20% 90%;
+
+    --popover: 20 10% 13%;
+    --popover-foreground: 40 20% 90%;
+
+    --primary: 45 93% 47%;
+    --primary-foreground: 20 10% 10%;
+
+    --secondary: 20 10% 18%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 20 10% 18%;
+    --muted-foreground: 25 5% 60%;
+
+    --accent: 45 93% 47%;
+    --accent-foreground: 20 10% 10%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 40 20% 90%;
+
+    --border: 20 10% 18%;
+    --input: 20 10% 18%;
+    --ring: 45 93% 47%;
+
+    --sidebar-background: 20 10% 8%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 45 93% 47%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 20 10% 15%;
+    --sidebar-accent-foreground: 45 93% 47%;
+    --sidebar-border: 20 10% 15%;
+    --sidebar-ring: 45 93% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-pending {
+    @apply bg-warning/20 text-warning-foreground;
+  }
+
+  .status-done {
+    @apply bg-success/20 text-success-foreground;
+  }
+
+  .stage-card {
+    @apply bg-card border border-border rounded-lg shadow-sm;
+  }
+
+  .task-card {
+    @apply bg-background border border-border rounded-md p-4 shadow-sm hover:shadow-md transition-shadow;
+  }
+
+  .progress-bar {
+    @apply h-2 bg-secondary rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-accent rounded-full transition-all duration-500;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-primary/10 hover:text-sidebar-foreground transition-colors;
+  }
+
+  .nav-item-active {
+    @apply bg-sidebar-primary text-sidebar-primary-foreground font-medium shadow-sm;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background: var(--gradient-accent);
+  }
+}
